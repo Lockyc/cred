@@ -37,6 +37,8 @@ Which occurrence of a duplicate key a `.env` loader honours is not portable, so 
 
 ## Release model
 
+Every release or deploy reads [`docs/release-queue.md`](docs/release-queue.md) first and runs each entry it makes due.
+
 `main` only — no release cadence justifies a `dev` trunk for a tool this small; commit straight to `main`. Semver, `v`-prefixed tags. The tracked root `VERSION` file is the single source of truth, embedded via `version.go` (`go:embed`) so `cred version` self-reports without a build step — never restate the version elsewhere. Cutting a release: bump `VERSION`, commit, tag `v<VERSION>`, and publish a GitHub release (`gh release create`) with hand-written notes summarising what shipped.
 
 ## Deferred work
